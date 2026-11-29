@@ -79,3 +79,6 @@ frontend/.env
 *.swo
 .DS_Store
 Thumbs.db
+
+# Oh My Claude Code
+.omc/

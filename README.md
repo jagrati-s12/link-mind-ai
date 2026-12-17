@@ -1,64 +1,104 @@
-# LinkMind AI
+<div align="center">
 
-**Personal Learning, Internship & Career Opportunity Intelligence Platform**
+![LinkMind AI Animated Hero Banner](./assets/hero-banner.svg)
 
-LinkMind AI is a full-stack personal intelligence platform that transforms scattered links, GitHub repositories, job postings, course catalogs, and documents into a structured, searchable career workspace. Built with **FastAPI**, **SQLAlchemy**, **React**, **TypeScript**, and **Tailwind CSS**, it combines multi-source opportunity extraction, `roadmap.sh`-style interactive career trees, skill-gap matching, and dedicated trackers—backed by TOTP two-factor authentication and SSRF-hardened ingestion.
+<br/>
 
----
+[![FastAPI](https://img.shields.io/badge/FastAPI-0.110+-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
+[![React](https://img.shields.io/badge/React-18.2-61DAFB?style=for-the-badge&logo=react&logoColor=0B1120)](https://react.dev/)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)](https://www.sqlalchemy.org/)
+[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](./Dockerfile)
+[![License: MIT](https://img.shields.io/badge/License-MIT-A855F7?style=for-the-badge)](./LICENSE)
 
-## Key Features
+<p>
+  <strong>Turn scattered links, GitHub course catalogs, job boards, and resumes into structured career roadmaps &amp; trackers.</strong>
+</p>
 
-### 1. Intelligent Link & Document Ingestion
-- **One-Source-to-Many Extraction**: Paste a URL or upload a document (`.pdf`, `.docx`, `.txt`, `.md`) to automatically extract multiple distinct courses, internships, jobs, or hackathons from a single post or catalog.
-- **Curated Course Catalogs & GitHub Resolution**: Automatically fetches raw markdown from GitHub repositories, resolves relative links with `main`/`master` and `blob`/`tree` detection, and organizes multi-section catalogs into folder collections.
-- **SPA Job Board Support**: Native API extraction for **HackerRank**, **Greenhouse**, and **Lever** job postings.
-- **Dual-Link Provenance**: Separates direct apply/competition URLs from reference/source post links with one-click copy and cascade deletion.
-- **Zero-Hallucination Guardrails**: Operates with optional Gemini/OpenAI adapters or a built-in heuristic parser—missing fields are never fabricated.
+[Features](#-key-features) • [Pipeline](#-intelligence-pipeline) • [Architecture](#-architecture) • [Quick Start](#-getting-started) • [Security](#-security-architecture) • [API](#-api-overview-apiv1)
 
-### 2. `roadmap.sh`-Style Interactive Roadmaps
-- **Visual Tree Architecture**: Structured milestones, subtopics, importance levels, interactive completion checkboxes, and linked library courses.
-- **Multi-Track Hybrid Synthesis**: Combine tracks such as **AI Engineer**, **Core Backend SDE**, **Cloud DevOps**, and **Data Structures & Algorithms (DSA)** into a unified roadmap.
-- **Parallel Execution ("Do Together")**: Daily focus workspace for executing complementary tracks side by side.
-- **Curated Playlists & Custom Materials**: Built-in YouTube playlists and subtopic references, plus the ability to attach and manage your own custom learning links and notes per topic.
-
-### 3. Dedicated Trackers & Smart Collections
-- **Separate Course & Career Trackers**: Track course progress independently from internship/job applications, with automatic sync for saved internships.
-- **Dedicated Views**: Filterable workspaces for **Courses**, **Course Tracker**, **Internships**, **Jobs**, **Hackathons**, **Collections**, and **Inbox**.
-- **Human-in-the-Loop Active Learning**: Submit corrections and feedback on extracted listings to refine classification via the built-in few-shot learning engine.
-
-### 4. Resume Parsing & Skill Intelligence
-- **Resume Upload & Sync**: Upload `.pdf`, `.docx`, or `.txt` resumes to extract technical skills, frameworks, and tools into your skill profile.
-- **Skill Gap & Match Scoring**: Automatically recalculates opportunity match scores and recommendations against your current skills and target roles.
-
-### 5. Security-First Design
-- **JWT Authentication + Google Authenticator (TOTP 2FA)**: Password hashing with `bcrypt`, strict JWT `scope` enforcement (`access` vs `2fa_pending`), and QR-code TOTP setup/verification.
-- **SSRF Protection**: Blocks private/loopback/link-local/cloud-metadata IP ranges (`169.254.169.254`, `127.0.0.1`, RFC 1918, IPv6 ULA) and validates every HTTP redirect hop before sending requests.
-- **Hardened API & Uploads**: Configurable CORS allowlist, security response headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`, `Permissions-Policy`), upload filename sanitization, and size/extension enforcement.
+</div>
 
 ---
 
-## Tech Stack
+## ⚡ Intelligence Pipeline
 
-| Layer | Technologies |
-| :--- | :--- |
-| **Backend** | Python 3.12, FastAPI, SQLAlchemy 2.0, Alembic, Pydantic Settings |
-| **Frontend** | React 18, TypeScript, Vite, Tailwind CSS, TanStack React Query, React Router v6, Lucide React |
-| **Database** | SQLite (default local development) / PostgreSQL 16 (production / Docker) |
-| **Auth & Security** | PyJWT, bcrypt, PyOTP, QRCode, custom SSRF validator (`httpx` redirect hooks) |
-| **Parsing & AI** | BeautifulSoup4, PyMuPDF (`fitz`), `python-docx`, heuristic extractor + optional Gemini / OpenAI |
-| **Testing** | Pytest, FastAPI `TestClient` |
+<div align="center">
+
+![LinkMind AI Animated Pipeline](./assets/pipeline-flow.svg)
+
+</div>
 
 ---
 
-## Project Structure
+## ✨ Key Features
+
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔗 One-Source-to-Many Extraction</h3>
+      <ul>
+        <li>Ingest URLs, bulk link lists, or <code>.pdf</code> / <code>.docx</code> / <code>.txt</code> / <code>.md</code> files.</li>
+        <li>Automatically extracts multiple distinct <strong>courses, internships, jobs, and hackathons</strong> from a single post.</li>
+        <li><strong>GitHub Raw Resolver</strong>: Fetches pristine markdown READMEs and resolves relative links (<code>main</code>/<code>master</code>, <code>blob</code>/<code>tree</code>).</li>
+        <li><strong>SPA Job Board APIs</strong>: Native extraction for <strong>HackerRank</strong>, <strong>Greenhouse</strong>, and <strong>Lever</strong>.</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🗺️ <code>roadmap.sh</code> Visual Career Trees</h3>
+      <ul>
+        <li>Interactive milestone trees with subtopics, importance levels, and completion checkboxes.</li>
+        <li><strong>Multi-Track Hybrid Synthesis</strong>: Combine <em>AI Engineer</em>, <em>Core Backend SDE</em>, <em>Cloud DevOps</em>, and <em>DSA</em>.</li>
+        <li><strong>Parallel Execution ("Do Together")</strong>: Daily focus workspace for complementary tracks.</li>
+        <li>Curated YouTube playlists, subtopic references, and custom user material attachments.</li>
+      </ul>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📊 Dedicated Trackers &amp; Collections</h3>
+      <ul>
+        <li>Separate <strong>Course Tracker</strong> and <strong>Application Tracker</strong> (with auto-sync for saved internships).</li>
+        <li>Dedicated workspaces for <strong>Courses</strong>, <strong>Internships</strong>, <strong>Jobs</strong>, <strong>Hackathons</strong>, and <strong>Inbox</strong>.</li>
+        <li>Auto-groups curated catalogs into <strong>Section Folder Collections</strong> with dual-link provenance (direct apply + source post).</li>
+      </ul>
+    </td>
+    <td width="50%" valign="top">
+      <h3>🧠 Resume Matching &amp; Active Learning</h3>
+      <ul>
+        <li>Parse uploaded resumes to extract technical skills, frameworks, and tools into your profile.</li>
+        <li>Automatically recalculate opportunity match scores and skill gaps.</li>
+        <li><strong>Human-in-the-Loop Feedback</strong>: Correct classifications to improve future extraction via the few-shot learning engine.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+---
+
+## 🏗️ Architecture
+
+```mermaid
+flowchart LR
+    UI["React 18 + TypeScript\nVite + Tailwind CSS"] -->|JWT Bearer + CORS| API["FastAPI v1\nSecurity Headers + Auth"]
+    API --> Fetch["SSRF-Guarded Fetcher\nPer-Hop Redirect Check"]
+    API --> Extract["Extractor & Matcher\nHeuristic / Gemini / OpenAI"]
+    API --> Roadmaps["Roadmap Engine\nHybrid Trees + Playlists"]
+    API --> DB[("SQLite Dev /\nPostgreSQL 16 Prod")]
+```
+
+<details>
+<summary><strong>📁 Explore Project Directory Structure</strong></summary>
 
 ```text
 .
+├── assets/                      # Animated SVG visuals for documentation
 ├── backend/
 │   ├── alembic/                 # Database migrations
 │   ├── app/
 │   │   ├── api/
-│   │   │   ├── deps.py          # Auth & DB dependencies
+│   │   │   ├── deps.py          # JWT & DB dependencies
 │   │   │   └── v1/              # Modular v1 REST routers
 │   │   ├── core/
 │   │   │   ├── config.py        # Settings & secret resolution
@@ -66,11 +106,11 @@ LinkMind AI is a full-stack personal intelligence platform that transforms scatt
 │   │   │   ├── security.py      # JWT, bcrypt & TOTP helpers
 │   │   │   └── ssrf.py          # SSRF IP & URL validator
 │   │   ├── models/              # SQLAlchemy ORM models
-│   │   ├── schemas/             # Pydantic request/response schemas
+│   │   ├── schemas/             # Pydantic schemas
 │   │   ├── services/            # Fetcher, extractors, roadmaps, matcher, learning engine
 │   │   └── main.py              # FastAPI app, CORS & security headers
 │   ├── tests/
-│   │   └── test_linkmind.py     # Backend integration & security tests
+│   │   └── test_linkmind.py     # Integration & security tests
 │   └── requirements.txt
 ├── frontend/
 │   ├── src/
@@ -85,33 +125,47 @@ LinkMind AI is a full-stack personal intelligence platform that transforms scatt
 └── docker-compose.yml           # App + PostgreSQL orchestration
 ```
 
+</details>
+
 ---
 
-## Getting Started
+## 🛡️ Security Architecture
+
+LinkMind AI is built with defense-in-depth defaults:
+
+| Control | Implementation |
+| :--- | :--- |
+| **Authentication & 2FA** | `bcrypt` password hashing, JWT Bearer auth, and **Google Authenticator TOTP 2FA** with QR provisioning. |
+| **Strict Token Scoping** | `decode_access_token` enforces `scope == "access"`, blocking `2fa_pending` tokens from protected endpoints. |
+| **SSRF Protection** | Blocks localhost, RFC 1918, link-local, cloud metadata (`169.254.169.254`), and IPv6 ULA ranges—including **per-hop redirect validation**. |
+| **Upload Hardening** | Enforces extension allowlists (`.pdf`, `.docx`, `.txt`, `.md`), 15 MB size limits, and `os.path.basename` filename sanitization. |
+| **HTTP & Secret Hygiene** | Restricted `CORS_ORIGINS`, security headers (`X-Content-Type-Options`, `X-Frame-Options`, `Referrer-Policy`), and production `SECRET_KEY` enforcement. |
+
+---
+
+## 🚀 Getting Started
 
 ### Prerequisites
 - **Python 3.10+** (3.12 recommended)
-- **Node.js 18+** and **npm**
+- **Node.js 18+** & **npm**
 
-### 1. Configure Environment Variables
-Copy the example environment file and generate a strong `SECRET_KEY`:
-
+### 1. Configure Environment
 ```bash
 cp .env.example .env
-```
-
-Generate a random secret key:
-```bash
 python -c "import secrets; print(secrets.token_urlsafe(48))"
 ```
-Paste the generated value into `SECRET_KEY` inside `.env` (or `backend/.env`).
+Paste the generated key into `SECRET_KEY` inside `.env` (or `backend/.env`).
 
-### 2. Backend Setup
+### 2. Run Backend & Frontend Locally
+
+<details open>
+<summary><strong>Local Development Commands (Backend + Frontend)</strong></summary>
+
+**Backend (`http://localhost:8000`)**
 ```bash
 cd backend
 python -m venv venv
 
-# Activate virtual environment:
 # Windows (PowerShell):
 .\venv\Scripts\Activate.ps1
 # macOS / Linux:
@@ -120,78 +174,81 @@ source venv/bin/activate
 pip install -r requirements.txt
 uvicorn app.main:app --reload --port 8000
 ```
-The API will be available at `http://localhost:8000` (interactive docs at `http://localhost:8000/docs`).
 
-### 3. Frontend Setup
+**Frontend (`http://localhost:5173`)**
 ```bash
 cd frontend
 npm install
 npm run dev
 ```
-The frontend dev server runs at `http://localhost:5173` and proxies `/api` requests to `http://localhost:8000`.
 
-### 4. Docker Compose (Production-Style Setup)
-Ensure `.env` has `SECRET_KEY` and `POSTGRES_PASSWORD` set, then run:
+</details>
+
+<details>
+<summary><strong>🐳 Docker Compose (Production-Style Setup)</strong></summary>
+
+Ensure `.env` defines `SECRET_KEY` and `POSTGRES_PASSWORD`, then start both services:
 ```bash
 docker compose up --build
 ```
 
+</details>
+
 ---
 
-## Environment Variables
+## ⚙️ Environment Variables
 
 | Variable | Default | Description |
 | :--- | :--- | :--- |
-| `ENVIRONMENT` | `development` | Set to `production` to enforce a configured `SECRET_KEY`. |
-| `SECRET_KEY` | Ephemeral in dev | Secret key for signing JWT access and 2FA tokens. Required in production. |
-| `DATABASE_URL` | `sqlite:///./backend/linkmind.db` | SQLAlchemy database connection string (SQLite or PostgreSQL). |
-| `CORS_ORIGINS` | `http://localhost:5173,...` | Comma-separated list of allowed CORS origins. |
-| `ALLOW_DEMO_FALLBACK` | `false` | Keep `false` in production; requires Bearer token on all protected endpoints. |
+| `ENVIRONMENT` | `development` | Set to `production` to require a configured `SECRET_KEY`. |
+| `SECRET_KEY` | Ephemeral in dev | Secret key for signing JWT access and 2FA tokens. |
+| `DATABASE_URL` | `sqlite:///./backend/linkmind.db` | SQLAlchemy connection string (SQLite or PostgreSQL). |
+| `CORS_ORIGINS` | `http://localhost:5173,...` | Comma-separated allowed CORS origins. |
+| `ALLOW_DEMO_FALLBACK` | `false` | Keep `false` in production; requires Bearer token on all protected routes. |
 | `AI_PROVIDER` | `auto` | `auto`, `gemini`, `openai`, or `heuristic`. |
-| `GEMINI_API_KEY` | `""` | Optional Google Gemini API key for enhanced extraction. |
-| `OPENAI_API_KEY` | `""` | Optional OpenAI API key for enhanced extraction. |
-| `UPLOAD_DIR` | `./data/uploads` | Directory for uploaded resumes and documents. |
-| `MAX_UPLOAD_SIZE` | `15728640` | Maximum upload size in bytes (15 MB). |
-| `REQUEST_TIMEOUT_SECONDS` | `15` | Timeout for outbound HTTP fetches. |
+| `GEMINI_API_KEY` | `""` | Optional Google Gemini API key. |
+| `OPENAI_API_KEY` | `""` | Optional OpenAI API key. |
+| `UPLOAD_DIR` | `./data/uploads` | Directory for uploaded documents and resumes. |
+| `MAX_UPLOAD_SIZE` | `15728640` | Max upload size in bytes (15 MB). |
 
 ---
 
-## API Overview (`/api/v1`)
+## 🔌 API Overview (`/api/v1`)
 
-- **`/auth`**: Register, login, TOTP 2FA setup/enable/disable/verify, and current user (`/me`).
-- **`/sources` & `/imports`**: Single URL ingestion, document upload, bulk URL import, and reprocessing.
-- **`/resources` & `/collections`**: Full CRUD, search, filtering, and smart folder collections.
-- **`/roadmaps`**: Track catalog, single/hybrid roadmap generation, topic completion toggles, and custom references.
-- **`/skills`, `/profile`, `/recommendations`**: Skill management, resume upload/parsing, and match recalculation.
-- **`/applications` & `/course-tracker`**: Independent job/internship pipeline and course progress tracking.
-- **`/feedback` & `/stats`**: Active learning feedback submissions and dashboard analytics.
-- **`/settings`**: Full JSON user data export and account deletion.
+<details>
+<summary><strong>View All v1 Endpoint Groups</strong></summary>
+
+| Prefix | Purpose |
+| :--- | :--- |
+| `/api/v1/auth` | Registration, login, TOTP 2FA setup/enable/disable/verify, `/me` |
+| `/api/v1/sources` & `/imports` | Single URL ingestion, document upload, bulk URL import, reprocessing |
+| `/api/v1/resources` & `/collections` | Resource CRUD, search, filtering, and section folder collections |
+| `/api/v1/roadmaps` | Track catalog, hybrid roadmap generation, topic toggles, custom materials |
+| `/api/v1/skills`, `/profile`, `/recommendations` | Skill profile, resume parsing, and match score recalculation |
+| `/api/v1/applications` & `/course-tracker` | Independent internship/job pipeline and course progress tracker |
+| `/api/v1/feedback` & `/stats` | Active learning feedback submissions and dashboard metrics |
+| `/api/v1/settings` | Full JSON user data export and account deletion |
+
+</details>
 
 ---
 
-## Running Tests
+## 🧪 Running Tests
 
 ```bash
+# Backend integration & security tests
 cd backend
 .\venv\Scripts\python.exe -m pytest tests/test_linkmind.py -v
-```
 
-Frontend type-check and production build:
-```bash
+# Frontend TypeScript check & production build
 cd frontend
 npm run build
 ```
 
 ---
 
-## Security Notes
+<div align="center">
 
-- **Never commit `.env` or `.db` files**—both are excluded via `.gitignore`.
-- **Always set a strong `SECRET_KEY`** in production (`ENVIRONMENT=production` will refuse to start with placeholder or empty keys).
-- **2FA Enforcement**: Temporary `2fa_pending` tokens are strictly rejected by all authenticated endpoints until verified via `/api/v1/auth/2fa/verify-login`.
+![LinkMind AI Animated Footer](./assets/footer-wave.svg)
 
----
-
-## License
-
-This project is open-source and available under the [MIT License](LICENSE).
+</div>

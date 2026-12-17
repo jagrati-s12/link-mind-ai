@@ -1,0 +1,27 @@
+<svg width="1200" height="100" viewBox="0 0 1200 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="waveGrad" x1="0" y1="0" x2="1200" y2="0" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.35">
+        <animate attributeName="stop-color" values="#38BDF8;#818CF8;#C084FC;#38BDF8" dur="8s" repeatCount="indefinite" />
+      </stop>
+      <stop offset="50%" stop-color="#818CF8" stop-opacity="0.35" />
+      <stop offset="100%" stop-color="#C084FC" stop-opacity="0.35">
+        <animate attributeName="stop-color" values="#C084FC;#38BDF8;#818CF8;#C084FC" dur="8s" repeatCount="indefinite" />
+      </stop>
+    </linearGradient>
+    <clipPath id="footClip">
+      <rect width="1200" height="100" rx="14" />
+    </clipPath>
+  </defs>
+  <g clip-path="url(#footClip)">
+    <rect width="1200" height="100" fill="#090D16" />
+    <path d="M0 45 Q 300 10 600 45 T 1200 45 L 1200 100 L 0 100 Z" fill="url(#waveGrad)">
+      <animate attributeName="d"
+        values="M0 45 Q 300 10 600 45 T 1200 45 L 1200 100 L 0 100 Z;M0 55 Q 300 85 600 40 T 1200 55 L 1200 100 L 0 100 Z;M0 45 Q 300 10 600 45 T 1200 45 L 1200 100 L 0 100 Z"
+        dur="7s" repeatCount="indefinite" />
+    </path>
+    <text x="600" y="60" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">
+      Built with FastAPI · React · TypeScript · SQLAlchemy · MIT License
+    </text>
+  </g>
+</svg>

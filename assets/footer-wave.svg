@@ -21,7 +21,7 @@
         dur="7s" repeatCount="indefinite" />
     </path>
     <text x="600" y="60" text-anchor="middle" fill="#E2E8F0" font-family="Segoe UI, Inter, Arial, sans-serif" font-size="14" font-weight="600">
-      Built with FastAPI · React · TypeScript · SQLAlchemy · MIT License
+      Built with FastAPI · React · TypeScript · SQLAlchemy
     </text>
   </g>
 </svg>

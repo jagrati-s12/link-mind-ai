@@ -36,6 +36,8 @@ def create_temp_2fa_token(subject: str | Any) -> str:
 def decode_access_token(token: str) -> Optional[dict]:
     try:
         decoded = jwt.decode(token, settings.SECRET_KEY, algorithms=[settings.ALGORITHM])
+        if decoded.get("scope") != "access":
+            return None
         return decoded
     except Exception:
         return None

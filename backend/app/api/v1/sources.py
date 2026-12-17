@@ -69,15 +69,17 @@ async def upload_document(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    filename = file.filename or "uploaded_document"
-    ext = os.path.splitext(filename)[1].lower()
+    raw_filename = file.filename or "uploaded_document"
+    safe_filename = os.path.basename(raw_filename).replace("\x00", "")
+    ext = os.path.splitext(safe_filename)[1].lower()
     if ext not in settings.ALLOWED_EXTENSIONS:
         raise HTTPException(
             status_code=400,
             detail=f"Unsupported file format '{ext}'. Allowed: {', '.join(settings.ALLOWED_EXTENSIONS)}"
         )
 
-    saved_name = f"{uuid.uuid4()}_{filename}"
+    os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
+    saved_name = f"{uuid.uuid4()}_{safe_filename}"
     file_path = os.path.join(settings.UPLOAD_DIR, saved_name)
     content_bytes = await file.read()
     if len(content_bytes) > settings.MAX_UPLOAD_SIZE:
@@ -87,7 +89,7 @@ async def upload_document(
         f.write(content_bytes)
 
     # Extract text
-    doc_res = extract_document_file(file_path, filename)
+    doc_res = extract_document_file(file_path, safe_filename)
     if doc_res.error:
         raise HTTPException(status_code=400, detail=doc_res.error)
 
@@ -95,7 +97,7 @@ async def upload_document(
         user_id=current_user.id,
         original_url=None,
         source_type=ext.replace(".", ""),
-        title=filename,
+        title=safe_filename,
         raw_content=doc_res.content,
         mime_type=doc_res.mime_type,
         content_hash=doc_res.content_hash,

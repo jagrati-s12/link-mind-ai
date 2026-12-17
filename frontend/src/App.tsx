@@ -4,6 +4,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { Sidebar } from './components/Sidebar';
 import { Header } from './components/Header';
 import { CaptureModal } from './components/CaptureModal';
+import { useAuth } from './context/AuthContext';
 
 // Pages
 import { Dashboard } from './pages/Dashboard';
@@ -30,6 +31,7 @@ export const App: React.FC = () => {
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const location = useLocation();
   const queryClient = useQueryClient();
+  const { isAuthenticated, isLoading } = useAuth();
 
   const handleCaptureSuccess = () => {
     queryClient.invalidateQueries();
@@ -38,6 +40,18 @@ export const App: React.FC = () => {
   // Dedicated full-screen route for Authentication
   if (location.pathname === '/login') {
     return <Login />;
+  }
+
+  if (isLoading) {
+    return (
+      <div className="flex h-screen items-center justify-center bg-slate-50 dark:bg-slate-950 text-slate-600 dark:text-slate-300">
+        Loading...
+      </div>
+    );
+  }
+
+  if (!isAuthenticated) {
+    return <Navigate to="/login" replace />;
   }
 
   return (

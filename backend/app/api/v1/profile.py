@@ -58,11 +58,13 @@ async def upload_resume(
     current_user: User = Depends(get_current_user),
     db: Session = Depends(get_db)
 ):
-    filename = file.filename or "resume.pdf"
+    raw_filename = file.filename or "resume.pdf"
+    filename = os.path.basename(raw_filename).replace("\x00", "")
     ext = os.path.splitext(filename)[1].lower()
     if ext not in (".pdf", ".docx", ".txt"):
         raise HTTPException(status_code=400, detail="Allowed resume formats: PDF, DOCX, TXT.")
 
+    os.makedirs(settings.UPLOAD_DIR, exist_ok=True)
     saved_name = f"resume_{uuid.uuid4()}_{filename}"
     file_path = os.path.join(settings.UPLOAD_DIR, saved_name)
     content_bytes = await file.read()

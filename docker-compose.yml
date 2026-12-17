@@ -8,10 +8,12 @@ services:
     ports:
       - "8000:8000"
     environment:
-      - DATABASE_URL=postgresql://linkmind:linkmindpass@postgres:5432/linkmind_db
-      - SECRET_KEY=linkmind-production-secret-key-replace-in-env
+      - ENVIRONMENT=production
+      - DATABASE_URL=postgresql://${POSTGRES_USER:-linkmind}:${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}@postgres:5432/${POSTGRES_DB:-linkmind_db}
+      - SECRET_KEY=${SECRET_KEY:?Set SECRET_KEY in .env}
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
       - OPENAI_API_KEY=${OPENAI_API_KEY:-}
+      - CORS_ORIGINS=${CORS_ORIGINS:-http://localhost:8000}
     depends_on:
       - postgres
     volumes:
@@ -20,11 +22,11 @@ services:
   postgres:
     image: postgres:16-alpine
     environment:
-      POSTGRES_USER: linkmind
-      POSTGRES_PASSWORD: linkmindpass
-      POSTGRES_DB: linkmind_db
+      POSTGRES_USER: ${POSTGRES_USER:-linkmind}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: ${POSTGRES_DB:-linkmind_db}
     ports:
-      - "5432:5432"
+      - "127.0.0.1:5432:5432"
     volumes:
       - postgres_data:/var/lib/postgresql/data
 

@@ -212,10 +212,15 @@ async def fetch_url_content(url: str) -> FetchResult:
             "Accept-Language": "en-US,en;q=0.9",
         }
         
+        async def _enforce_ssrf_hook(request: httpx.Request) -> None:
+            safe, err_reason = validate_safe_url(str(request.url))
+            if not safe:
+                raise ValueError(f"Security rejection: {err_reason}")
+
         async with httpx.AsyncClient(
-            follow_redirects=True,
+            follow_redirects=False,
             timeout=settings.REQUEST_TIMEOUT_SECONDS,
-            max_redirects=5
+            event_hooks={"request": [_enforce_ssrf_hook]},
         ) as client:
             # Check if URL is a GitHub repo to fetch clean README markdown
             if "github.com" in url.lower():
@@ -228,13 +233,25 @@ async def fetch_url_content(url: str) -> FetchResult:
             if job_board_res:
                 return job_board_res
 
-            response = await client.get(url, headers=headers)
-            
-            # Recheck final URL destination after redirects for SSRF
-            final_url = str(response.url)
-            is_dest_safe, dest_reason = validate_safe_url(final_url)
-            if not is_dest_safe:
-                return FetchResult("", "", "", "", error=f"Security rejection after redirect: {dest_reason}")
+            # Manually follow redirects (max 5) validating each hop before requesting
+            from urllib.parse import urljoin
+            current_url = url
+            response = None
+            for _ in range(6):
+                response = await client.get(current_url, headers=headers)
+                if response.is_redirect and response.headers.get("location"):
+                    next_url = urljoin(current_url, response.headers["location"])
+                    is_dest_safe, dest_reason = validate_safe_url(next_url)
+                    if not is_dest_safe:
+                        return FetchResult("", "", "", "", error=f"Security rejection after redirect: {dest_reason}")
+                    current_url = next_url
+                else:
+                    break
+
+            if response is None:
+                return FetchResult("", "", "", "", error="Failed to receive HTTP response.")
+            if response.is_redirect:
+                return FetchResult("", "", "", "", error="Too many redirects while fetching URL.")
 
             if response.status_code == 403:
                 return FetchResult("", "", "", "", error="Access blocked by provider (HTTP 403 Forbidden). Authentication or login required.")

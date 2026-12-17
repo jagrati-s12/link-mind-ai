@@ -822,6 +822,30 @@ def test_roadmap_sh_visual_tree_playlists_and_user_references(client, user_token
     assert len(user_refs_after) == 0
 
 
+def test_security_auth_required_and_2fa_scope_enforced(client, test_user):
+    """Verify unauthenticated requests are rejected and 2fa_pending tokens cannot bypass 2FA"""
+    from app.core.security import create_temp_2fa_token
+
+    # 1. Unauthenticated request to protected endpoint must return 401
+    unauth_resp = client.get("/api/v1/stats")
+    assert unauth_resp.status_code == 401
+
+    # 2. A temporary 2FA pending token must NOT be accepted as a full access token
+    temp_token = create_temp_2fa_token(test_user.id)
+    bypass_resp = client.get(
+        "/api/v1/auth/me",
+        headers={"Authorization": f"Bearer {temp_token}"}
+    )
+    assert bypass_resp.status_code == 401
+
+    # 3. Security headers must be present on responses
+    health_resp = client.get("/api/health")
+    assert health_resp.status_code == 200
+    assert health_resp.headers.get("x-content-type-options") == "nosniff"
+    assert health_resp.headers.get("x-frame-options") == "DENY"
+
+
+
 
 
 

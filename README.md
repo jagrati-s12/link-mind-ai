@@ -9,7 +9,6 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.2-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
 [![SQLAlchemy](https://img.shields.io/badge/SQLAlchemy-2.0-D71F00?style=for-the-badge&logo=sqlalchemy&logoColor=white)](https://www.sqlalchemy.org/)
-[![Docker](https://img.shields.io/badge/Docker-Ready-2496ED?style=for-the-badge&logo=docker&logoColor=white)](./Dockerfile)
 
 <p>
   <strong>Turn scattered links, GitHub course catalogs, job boards, and resumes into structured career roadmaps &amp; trackers.</strong>
@@ -179,16 +178,6 @@ uvicorn app.main:app --reload --port 8000
 cd frontend
 npm install
 npm run dev
-```
-
-</details>
-
-<details>
-<summary><strong>🐳 Docker Compose (Production-Style Setup)</strong></summary>
-
-Ensure `.env` defines `SECRET_KEY` and `POSTGRES_PASSWORD`, then start both services:
-```bash
-docker compose up --build
 ```
 
 </details>

@@ -244,3 +244,11 @@ npm run build
 ## 📄 License
 
 This project is open-source and available under the MIT License.
+
+---
+
+<div align="center">
+
+![LinkMind AI Animated Footer](./assets/footer-wave.svg)
+
+</div>

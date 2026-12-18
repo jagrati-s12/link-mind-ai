@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 320" width="100%" height="100%">
+  <defs>
+    <linearGradient id="pipe-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="100%" stop-color="#111827" />
+    </linearGradient>
+    <linearGradient id="line-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0ea5e9" />
+      <stop offset="50%" stop-color="#6366f1" />
+      <stop offset="100%" stop-color="#a855f7" />
+    </linearGradient>
+    <filter id="box-glow">
+      <feGaussianBlur stdDeviation="5" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over" />
+    </filter>
+  </defs>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@500;700&amp;display=swap');
+    .box-title { font-family: 'Inter', sans-serif; font-weight: 700; font-size: 15px; fill: #f8fafc; }
+    .box-desc { font-family: 'Inter', sans-serif; font-weight: 500; font-size: 11px; fill: #94a3b8; }
+    .pulse-dot { animation: flowPulse 2s infinite ease-in-out; }
+    @keyframes flowPulse {
+      0%, 100% { r: 5px; opacity: 0.6; }
+      50% { r: 8px; opacity: 1; fill: #38bdf8; }
+    }
+  </style>
+
+  <!-- Background -->
+  <rect width="1200" height="320" rx="16" fill="url(#pipe-bg)" />
+  <rect x="2" y="2" width="1196" height="316" rx="14" fill="none" stroke="#1e293b" stroke-width="2" />
+
+  <!-- Connecting Pipeline Line -->
+  <path d="M 180 160 L 1020 160" stroke="url(#line-grad)" stroke-width="4" stroke-dasharray="8 8" opacity="0.8" />
+
+  <!-- Step 1: Ingest -->
+  <g transform="translate(100, 100)">
+    <rect width="160" height="120" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-width="1.5" filter="url(#box-glow)" />
+    <circle cx="80" cy="35" r="20" fill="#0f172a" stroke="#38bdf8" stroke-width="1" />
+    <text x="80" y="41" text-anchor="middle" font-size="16px">📥</text>
+    <text x="80" y="75" text-anchor="middle" class="box-title">1. Ingest</text>
+    <text x="80" y="95" text-anchor="middle" class="box-desc">URLs, PDFs, Resumes</text>
+  </g>
+
+  <!-- Step 2: SSRF & Fetch -->
+  <g transform="translate(355, 100)">
+    <rect width="160" height="120" rx="16" fill="#1e293b" stroke="#6366f1" stroke-width="1.5" filter="url(#box-glow)" />
+    <circle cx="80" cy="35" r="20" fill="#0f172a" stroke="#6366f1" stroke-width="1" />
+    <text x="80" y="41" text-anchor="middle" font-size="16px">🛡️</text>
+    <text x="80" y="75" text-anchor="middle" class="box-title">2. Fetch &amp; Guard</text>
+    <text x="80" y="95" text-anchor="middle" class="box-desc">SSRF &amp; Redirect Check</text>
+  </g>
+
+  <!-- Step 3: AI Extraction -->
+  <g transform="translate(610, 100)">
+    <rect width="160" height="120" rx="16" fill="#1e293b" stroke="#a855f7" stroke-width="1.5" filter="url(#box-glow)" />
+    <circle cx="80" cy="35" r="20" fill="#0f172a" stroke="#a855f7" stroke-width="1" />
+    <text x="80" y="41" text-anchor="middle" font-size="16px">🧠</text>
+    <text x="80" y="75" text-anchor="middle" class="box-title">3. AI Extraction</text>
+    <text x="80" y="95" text-anchor="middle" class="box-desc">Gemini / OpenAI / Heuristic</text>
+  </g>
+
+  <!-- Step 4: Structure & Route -->
+  <g transform="translate(865, 100)">
+    <rect width="160" height="120" rx="16" fill="#1e293b" stroke="#ec4899" stroke-width="1.5" filter="url(#box-glow)" />
+    <circle cx="80" cy="35" r="20" fill="#0f172a" stroke="#ec4899" stroke-width="1" />
+    <text x="80" y="41" text-anchor="middle" font-size="16px">🗺️</text>
+    <text x="80" y="75" text-anchor="middle" class="box-title">4. Roadmaps</text>
+    <text x="80" y="95" text-anchor="middle" class="box-desc">Collections &amp; Fit Score</text>
+  </g>
+
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120" width="100%" height="100%">
+  <defs>
+    <linearGradient id="footer-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#0284c7" />
+      <stop offset="50%" stop-color="#4f46e5" />
+      <stop offset="100%" stop-color="#9333ea" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="120" rx="12" fill="#0b0f19" />
+  <path d="M0 60 Q 300 20, 600 60 T 1200 60 L 1200 120 L 0 120 Z" fill="url(#footer-grad)" opacity="0.25" />
+  <path d="M0 80 Q 300 40, 600 80 T 1200 80 L 1200 120 L 0 120 Z" fill="url(#footer-grad)" opacity="0.4" />
+  <text x="600" y="75" text-anchor="middle" fill="#94a3b8" font-family="'Inter', sans-serif" font-weight="600" font-size="14px">LinkMind AI — Empowering Personal Intelligence &amp; Continuous Learning</text>
+</svg>
